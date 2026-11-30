@@ -1,18 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
+﻿using App.Entidades;
+namespace App.Presentacion.Formularios;
 
-namespace App.Presentacion.Formularios
+public partial class MainFrm : Form
 {
-    public partial class MainFrm : Form
+    public MainFrm() : this(null) { }
+    public MainFrm(Usuario? usuario)
     {
-        public MainFrm()
-        {
-            InitializeComponent();
-        }
+        InitializeComponent();
+        if (usuario is not null) Text = $"Sistema — {usuario.NombreCompleto} ({usuario.NombreRol})";
     }
 }

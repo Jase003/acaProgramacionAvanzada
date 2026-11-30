@@ -1,30 +1,31 @@
-namespace App.Presentacion.Formularios
+using App.Datos.Repositorios;
+using App.Negocio.Interfaces;
+using App.Negocio.Servicios;
+namespace App.Presentacion.Formularios;
+
+public partial class LoginFrm : Form
 {
-    public partial class LoginFrm : Form
+    private readonly IAutenticacionServicio _auth;
+    public LoginFrm() { InitializeComponent(); _auth = new AutenticacionServicio(new UsuarioRepositorio()); }
+    private async void btnLogin_Click(object sender, EventArgs e)
     {
-        public LoginFrm()
+        btnLogin.Enabled = false; UseWaitCursor = true;
+        try
         {
-            InitializeComponent();
+            var r = await _auth.IniciarSesionAsync(txtUser.Text, txtPassword.Text);
+            if (!r.Exitoso)
+            {
+                MessageBox.Show(r.Mensaje, "Inicio de sesión", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtPassword.Clear(); txtPassword.Focus(); return;
+            }
+            Hide(); new MainFrm(r.Usuario!).ShowDialog(); Close();
         }
-
-        private void pictureBox1_Click(object sender, EventArgs e)
+        catch (Exception ex)
         {
-
+            MessageBox.Show("No se pudo conectar.\n" + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
-
-        private void label3_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void label1_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void LoginFrm_Load(object sender, EventArgs e)
-        {
-
-        }
+        finally { UseWaitCursor = false; btnLogin.Enabled = true; }
     }
+    private void btnCancel_Click(object sender, EventArgs e) => Close();
+    private void LoginFrm_Load(object sender, EventArgs e) => txtUser.Focus();
 }

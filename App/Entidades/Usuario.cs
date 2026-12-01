@@ -1,4 +1,5 @@
-﻿namespace App.Entidades;
+namespace App.Entidades;
+
 public class Usuario
 {
     public int IdUsuario { get; set; }

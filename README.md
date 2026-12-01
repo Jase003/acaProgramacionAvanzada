@@ -2,7 +2,7 @@
 
 Aplicación de escritorio **Windows Forms (.NET 10)** organizada en **3 capas**, desarrollada como proyecto académico de *Programación Avanzada*.
 
-> Estado actual: **esqueleto base con dependencias listas**. La solución compila, la estructura de capas está creada, los formularios principales existen como plantillas y ya están instalados los paquetes NuGet para la conexión a MariaDB y el hash de contraseñas. La implementación del inicio de sesión está pendiente.
+> Estado actual: **login funcional**. La solución compila, la estructura de capas está creada, el inicio de sesión autentica contra MariaDB con BCrypt, y los paquetes NuGet para conexión y hash de contraseñas están instalados. Pendiente: CRUD de catálogos, movimientos de inventario y gestión de usuarios.
 
 ---
 

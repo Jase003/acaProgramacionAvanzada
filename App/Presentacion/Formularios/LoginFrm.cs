@@ -1,12 +1,19 @@
-using App.Datos.Repositorios;
 using App.Negocio.Interfaces;
 using App.Negocio.Servicios;
 namespace App.Presentacion.Formularios;
 
 public partial class LoginFrm : Form
 {
-    private readonly IAutenticacionServicio _auth;
-    public LoginFrm() { InitializeComponent(); _auth = new AutenticacionServicio(new UsuarioRepositorio()); }
+    // null! solo para el diseñador (design-time). En runtime Program.cs inyecta el servicio.
+    private readonly IAutenticacionServicio _auth = null!;
+
+    public LoginFrm() : this(null!) { }
+
+    public LoginFrm(IAutenticacionServicio autenticacion)
+    {
+        InitializeComponent();
+        _auth = autenticacion;
+    }
     private async void btnLogin_Click(object sender, EventArgs e)
     {
         btnLogin.Enabled = false; UseWaitCursor = true;

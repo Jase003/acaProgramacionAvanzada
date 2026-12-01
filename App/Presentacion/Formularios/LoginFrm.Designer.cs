@@ -55,15 +55,16 @@
             txtUser.Font = new Font("Segoe UI", 12F);
             txtUser.Location = new Point(239, 72);
             txtUser.Name = "txtUser";
+            txtUser.MaxLength = 50;
             txtUser.Size = new Size(199, 29);
             txtUser.TabIndex = 1;
-            txtUser.Text = " ";
             // 
             // txtPassword
             // 
             txtPassword.Font = new Font("Segoe UI", 12F);
             txtPassword.Location = new Point(239, 134);
             txtPassword.Name = "txtPassword";
+            txtPassword.MaxLength = 100;
             txtPassword.Size = new Size(199, 29);
             txtPassword.TabIndex = 2;
             txtPassword.UseSystemPasswordChar = true;
@@ -139,7 +140,7 @@
             MaximizeBox = false;
             Name = "LoginFrm";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Form1";
+            Text = "Inicio de sesión";
             Load += LoginFrm_Load;
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);

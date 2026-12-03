@@ -1,4 +1,4 @@
-using App.Datos.Repositorios;
+﻿using App.Datos.Repositorios;
 using App.Negocio.Servicios;
 using App.Presentacion.Formularios;
 
@@ -38,7 +38,9 @@ namespace App
 
             // Composition root: Presentacion no conoce implementaciones de Datos.
             var autenticacion = new AutenticacionServicio(new UsuarioRepositorio());
-            Application.Run(new LoginFrm(autenticacion));
+            var ingreso = new IngresoServicio(new ProductoRepositorio(), new BodegaRepositorio(), new MovimientoRepositorio());
+            var inventario = new InventarioServicio(new InventarioRepositorio());
+            Application.Run(new LoginFrm(autenticacion, usuario => new MainFrm(usuario, ingreso, inventario)));
         }
 
         private static void CargarEnv()

@@ -1,3 +1,4 @@
+﻿using App.Entidades;
 using App.Negocio.Interfaces;
 using App.Negocio.Servicios;
 namespace App.Presentacion.Formularios;
@@ -6,13 +7,16 @@ public partial class LoginFrm : Form
 {
     // null! solo para el diseñador (design-time). En runtime Program.cs inyecta el servicio.
     private readonly IAutenticacionServicio _auth = null!;
+    // Fábrica que crea la ventana principal con el usuario ya autenticado.
+    private readonly Func<Usuario, Form> _crearPrincipal = null!;
 
-    public LoginFrm() : this(null!) { }
+    public LoginFrm() : this(null!, null!) { }
 
-    public LoginFrm(IAutenticacionServicio autenticacion)
+    public LoginFrm(IAutenticacionServicio autenticacion, Func<Usuario, Form> crearPrincipal)
     {
         InitializeComponent();
         _auth = autenticacion;
+        _crearPrincipal = crearPrincipal;
     }
     private async void btnLogin_Click(object sender, EventArgs e)
     {
@@ -25,7 +29,7 @@ public partial class LoginFrm : Form
                 MessageBox.Show(r.Mensaje, "Inicio de sesión", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 txtPassword.Clear(); txtPassword.Focus(); return;
             }
-            Hide(); new MainFrm(r.Usuario!).ShowDialog(); Close();
+            Hide(); _crearPrincipal(r.Usuario!).ShowDialog(); Close();
         }
         catch (Exception ex)
         {

@@ -10,6 +10,13 @@
 *.userosscache
 *.sln.docstates
 
+# Artefactos del diseñador y de publicación de Visual Studio
+*.datasource
+PublishProfiles/
+
+# Recursos temporales sin uso en la aplicación
+App/Resources/
+
 # Visual Studio Code
 .vscode/
 

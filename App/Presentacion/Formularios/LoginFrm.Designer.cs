@@ -42,8 +42,8 @@
             // 
             // pictureBox1
             // 
-            pictureBox1.BackgroundImage = Properties.Resources.Icon;
-            pictureBox1.BackgroundImageLayout = ImageLayout.Center;
+            pictureBox1.BackgroundImage = (Image)resources.GetObject("pictureBox1.BackgroundImage");
+            pictureBox1.BackgroundImageLayout = ImageLayout.Zoom;
             pictureBox1.Location = new Point(12, 12);
             pictureBox1.Name = "pictureBox1";
             pictureBox1.Size = new Size(221, 194);
@@ -54,8 +54,8 @@
             // 
             txtUser.Font = new Font("Segoe UI", 12F);
             txtUser.Location = new Point(239, 72);
-            txtUser.Name = "txtUser";
             txtUser.MaxLength = 50;
+            txtUser.Name = "txtUser";
             txtUser.Size = new Size(199, 29);
             txtUser.TabIndex = 1;
             // 
@@ -63,8 +63,8 @@
             // 
             txtPassword.Font = new Font("Segoe UI", 12F);
             txtPassword.Location = new Point(239, 134);
-            txtPassword.Name = "txtPassword";
             txtPassword.MaxLength = 100;
+            txtPassword.Name = "txtPassword";
             txtPassword.Size = new Size(199, 29);
             txtPassword.TabIndex = 2;
             txtPassword.UseSystemPasswordChar = true;

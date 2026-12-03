@@ -14,9 +14,6 @@
 *.datasource
 PublishProfiles/
 
-# Recursos temporales sin uso en la aplicación
-App/Resources/
-
 # Visual Studio Code
 .vscode/
 

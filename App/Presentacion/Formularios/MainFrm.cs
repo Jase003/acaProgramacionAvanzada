@@ -6,15 +6,17 @@ public partial class MainFrm : Form
 {
     private readonly Usuario? _usuario;
     private readonly IIngresoServicio? _ingreso;
+    private readonly ISalidaServicio? _salida;
     private readonly IInventarioServicio? _inventario;
 
-    public MainFrm() : this(null, null, null) { }
+    public MainFrm() : this(null, null, null, null) { }
 
-    public MainFrm(Usuario? usuario, IIngresoServicio? ingreso, IInventarioServicio? inventario)
+    public MainFrm(Usuario? usuario, IIngresoServicio? ingreso, ISalidaServicio? salida, IInventarioServicio? inventario)
     {
         InitializeComponent();
         _usuario = usuario;
         _ingreso = ingreso;
+        _salida = salida;
         _inventario = inventario;
         if (usuario is not null) Text = $"Sistema — {usuario.NombreCompleto} ({usuario.NombreRol})";
     }
@@ -42,6 +44,13 @@ public partial class MainFrm : Form
     {
         if (_ingreso is null || _usuario is null) return;
         using var frm = new IngresoFrm(_ingreso, _usuario);
+        frm.ShowDialog(this);
+    }
+
+    private void btnSalida_Click(object? sender, EventArgs e)
+    {
+        if (_salida is null || _usuario is null) return;
+        using var frm = new SalidaFrm(_salida, _usuario);
         frm.ShowDialog(this);
     }
 

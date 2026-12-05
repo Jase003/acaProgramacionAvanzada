@@ -28,6 +28,7 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainFrm));
             btnIngreso = new Button();
             dataGridView1 = new DataGridView();
+            btnSalida = new Button();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
             // 
@@ -57,11 +58,22 @@
             dataGridView1.TabIndex = 1;
             dataGridView1.CellContentClick += dataGridView1_CellContentClick;
             // 
+            // btnSalida
+            // 
+            btnSalida.Location = new Point(12, 58);
+            btnSalida.Name = "btnSalida";
+            btnSalida.Size = new Size(180, 40);
+            btnSalida.TabIndex = 2;
+            btnSalida.Text = "Registrar salida";
+            btnSalida.UseVisualStyleBackColor = true;
+            btnSalida.Click += btnSalida_Click;
+            // 
             // MainFrm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1123, 494);
+            Controls.Add(btnSalida);
             Controls.Add(dataGridView1);
             Controls.Add(btnIngreso);
             Icon = (Icon)resources.GetObject("$this.Icon");
@@ -74,6 +86,7 @@
         }
         #endregion
         private System.Windows.Forms.Button btnIngreso;
+        private System.Windows.Forms.Button btnSalida;
         private DataGridView dataGridView1;
     }
 }

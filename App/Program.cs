@@ -49,8 +49,9 @@ namespace App
             // Composition root: Presentacion no conoce implementaciones de Datos.
             var autenticacion = new AutenticacionServicio(new UsuarioRepositorio());
             var ingreso = new IngresoServicio(new ProductoRepositorio(), new BodegaRepositorio(), new MovimientoRepositorio());
+            var salida = new SalidaServicio(new ProductoRepositorio(), new BodegaRepositorio(), new SalidaRepositorio());
             var inventario = new InventarioServicio(new InventarioRepositorio());
-            Application.Run(new LoginFrm(autenticacion, usuario => new MainFrm(usuario, ingreso, inventario)));
+            Application.Run(new LoginFrm(autenticacion, usuario => new MainFrm(usuario, ingreso, salida, inventario)));
         }
 
         private static void CargarEnv()
